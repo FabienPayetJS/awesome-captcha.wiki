@@ -2,7 +2,7 @@
 
 A simple implementation of a captcha in pure js or angular using awesome font & jquery, see examples.
 
-### It only use js and css code, and change apparence everytimes, so a robot should not read it.
+### It only use js and css code, and change apparence everytimes, so a robot should NOT read it.
 
 ## Installation
 
@@ -15,6 +15,36 @@ A simple implementation of a captcha in pure js or angular using awesome font & 
     <script src="../js/angular-awesome-captcha.js"></script>
 
 ## Options
+
+    awesome_captcha({
+    // number of icons to be shown
+    iconsNumber :5,
+    // interval beetween 2 refresh - optional
+    interval (in sec) : 3,
+    // token of the form ( an input will be create whis this token, to check on server side)
+    token : '123456',
+    // label 
+    label : "Quel symbole est différent des autres ? ",
+    // div that will contain the captcha
+    container : ".awesome-captcha"}	 ,
+    // callback function
+    test
+    );
+    
+
+# Pure JS
+
+when an item is clicked
+* a callback is fired with the test's result
+* A new hidden input is also created in the form with the test value, just check it on server side
+* Submit button (set with the "cap_disable" class ) will be enabled (it has be automaticly disabled on form intialisation)
+
+_html_
+
+    <div class="awesome-captcha"></div>
+
+
+_script_
 
     <script type="text/javascript">
 
@@ -38,21 +68,30 @@ A simple implementation of a captcha in pure js or angular using awesome font & 
     );
 
     </script>
-    
 
-## Angular
+# Angular
 
 when an item is clicked
 * a $emit event is fired with the test's result
 * A new hidden input is also created in the form with the test value, just check it on server side
 * Submit button (set with the "cap_disable" class ) will be enabled (it has be automaticly disabled on form intialisation)
 
-## Pure JS
+_html template_
 
-when an item is clicked
-* a callback is fired with the test's result
-* A new hidden input is also created in the form with the test value, just check it on server side
-* Submit button (set with the "cap_disable" class ) will be enabled (it has be automaticly disabled on form intialisation)
+    <awesome-captcha options="vm.options"></awesome-captcha>
 
- 
+_controller_
+
+    $scope.$on('angular::captcha', function (event, args) {
+    vm.test = args.test;
+    vm.captcha=true;
+    console.log(vm.test);		
+    });
+
+    vm.options = {iconsNumber :5,
+    token : '123456',
+    interval : 3,
+    label : "Quel symbole est différent des autres ? "}	  
+    };
+
 
