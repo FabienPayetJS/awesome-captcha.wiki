@@ -14,12 +14,17 @@ A simple implementation of a captcha in pure js or angular using awesome font & 
 
 ## Options
 
+    <script type="text/javascript">
+
+    test = function(val){
+    $('#result').text(val)
+    }
 
     awesome_captcha({
     // number of icons to be shown
     iconsNumber :5,
     // interval beetween 2 refresh - optional
-    interval : 3,
+    interval (in sec) : 3,
     // token of the form ( an input will be create whis this token, to check on server side)
     token : '123456',
     // label 
@@ -30,6 +35,7 @@ A simple implementation of a captcha in pure js or angular using awesome font & 
     test
     );
 
+    </script>
     
 
 ## Angular
