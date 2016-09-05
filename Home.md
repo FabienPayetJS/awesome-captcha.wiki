@@ -6,43 +6,43 @@ A simple implementation of a captcha in pure js or angular using awesome font & 
 
 ## Installation
 
-	<link rel="stylesheet" type="text/css" href="css/angular-captcha.css"/>
-	<link rel="stylesheet" href="font/font-awesome-4.6.3/css/font-awesome.min.css">
-       <script src="../vendor/jquery-2.1.1.min.js"></script>
-       <script src="../js/awesome-captcha.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/angular-captcha.css"/>
+    <link rel="stylesheet" href="font/font-awesome-4.6.3/css/font-awesome.min.css">
+    <script src="../vendor/jquery-2.1.1.min.js"></script>
+    <script src="../js/awesome-captcha.js"></script>
 
 
 ## Options
 
 
-> awesome_captcha({
-> 		// number of icon to be show
-> 		iconsNumber :5,
-> 		// interval beetween 2 refresh - optional
-> 		interval : 3,
-> 		// token of the form ( an input will be create whis this token, to check on server side)
-> 		token : '123456',
-> 		// label 
-> 		label : "Quel symbole est différent des autres ? ",
-> 		// div that will contain the captcha
-> 		container : ".awesome-captcha"}	 ,
-> 		// callback function
-> 		test
-> 	);
+    awesome_captcha({
+    // number of icons to be shown
+    iconsNumber :5,
+    // interval beetween 2 refresh - optional
+    interval : 3,
+    // token of the form ( an input will be create whis this token, to check on server side)
+    token : '123456',
+    // label 
+    label : "Quel symbole est différent des autres ? ",
+    // div that will contain the captcha
+    container : ".awesome-captcha"}	 ,
+    // callback function
+    test
+    );
 
     
 
 ## Angular
 
 when an item is clicked
-* a $emit event is fired with the test result
+* a $emit event is fired with the test's result
 * A new hidden input is also created in the form with the test value, just check it on server side
 * Submit button (set with the "cap_disable" class ) will be enabled (it has be automaticly disabled on form intialisation)
 
 ## Pure JS
 
 when an item is clicked
-* a callback is fired with the test result
+* a callback is fired with the test's result
 * A new hidden input is also created in the form with the test value, just check it on server side
 * Submit button (set with the "cap_disable" class ) will be enabled (it has be automaticly disabled on form intialisation)
 
