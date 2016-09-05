@@ -9,8 +9,10 @@ A simple implementation of a captcha in pure js or angular using awesome font & 
     <link rel="stylesheet" type="text/css" href="css/angular-captcha.css"/>
     <link rel="stylesheet" href="font/font-awesome-4.6.3/css/font-awesome.min.css">
     <script src="../vendor/jquery-2.1.1.min.js"></script>
+    // pure JS
     <script src="../js/awesome-captcha.js"></script>
-
+    // angular version
+    <script src="../js/angular-awesome-captcha.js"></script>
 
 ## Options
 
